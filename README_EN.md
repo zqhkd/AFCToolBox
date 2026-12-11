@@ -6,7 +6,7 @@
   <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Kylin%20%7C%20UOS-2ea44f?style=flat-square" alt="Platform">
 </div>
 
-**An open-source MATLAB/Simulink toolbox for rapid UAV flight-controller development. Working together with the AFCDTCom ground monitoring software, it covers the entire workflow: flight-control algorithm modelling, automatic code generation, project build, and one-click firmware flashing.**
+**An open-source MATLAB/Simulink toolbox for rapid UAV flight-controller development, covering the entire workflow: flight-control algorithm modelling, automatic code generation, project build, and one-click firmware flashing.**
 
 ---
 > 📚 Document Navigation:<br>
@@ -29,17 +29,15 @@
 
 ## 1. Overview
 
-The ACG team procured AFC flight-controller hardware, built a development environment on MATLAB/Simulink, and developed the AFCToolBox toolbox in-house. The complete source code is now officially open-sourced — contributions, discussion and secondary development are welcome.
+AFCToolBox is a toolbox independently developed by the ACG team at Sun Yat-sen University on top of MATLAB/Simulink, addressing the needs of UAV flight-control algorithm development. During development, to validate the engineering practicality of the toolbox, the team used an integrated flight-controller unit as the physical validation platform, and completed the interface adaptation, control-algorithm deployment, and both hardware-in-the-loop (HIL) simulation and real-flight verification. The unit can join the toolbox development environment, which closes the loop from simulation modelling through HIL simulation to real-flight testing, and demonstrates the toolbox's usability and stability in an actual flight-control system.
 
-![alt text](images/afc5-flight-controller-board-1.jpg)
-
-*Figure 1 — AFC flight-controller hardware.*
+The complete source code of the toolbox is now officially open-sourced — contributions, discussion and secondary development are welcome.
 
 ## 2. Core Features
 
-AFCToolBox is an open-source MATLAB/Simulink toolbox for rapid UAV flight-controller development. Together with the AFCDTCom ground monitoring software it covers the full workflow: flight-control algorithm modelling, automatic code generation, project build and one-click hardware flashing.
+AFCToolBox is an open-source MATLAB/Simulink toolbox for rapid UAV flight-controller development. It covers the full workflow: flight-control algorithm modelling, automatic code generation, project build and one-click hardware flashing.
 
-AFCToolBox is fully open-source: anyone may download, use, modify and extend it free of charge, which makes it suitable for student learning, personal projects and many other scenarios. This document describes the complete process — environment deployment, software installation, tool usage and troubleshooting — and supports the entire AFC flight-controller family.
+AFCToolBox is fully open-source: anyone may download, use, modify and extend it free of charge, which makes it suitable for student learning, personal projects and many other scenarios. This document describes the complete process — environment deployment, software installation, tool usage and troubleshooting — and supports flight-controller hardware.
 
 **Core capabilities:** visual modelling in Simulink, automatic embedded C code generation, one-click Keil project build, Hex firmware generation, automatic flashing via STLink / JLink, and real-time monitoring of flight-controller sensor data.
 
@@ -138,14 +136,7 @@ sudo dpkg -i JLink_Linux_V788c_x86_64.deb
 
 Then point the `STLinkProgramer` / `JlinkProgramer` environment variables to the `st-flash` / `JLinkExe` executables (usually `/usr/bin/st-flash`); the one-click flashing feature adapts automatically.
 
-**④ AFCDTCom monitoring software**
-
-`AFC5DTCom.exe` is a native Windows program. On a domestic OS there are two options:
-
-- **Wine:** install `wine64` and run it directly; serial communication works normally.
-- **Native MATLAB:** AFCToolBox includes a built-in `DTCom` module that reads flight-controller sensor data from the serial port directly in the MATLAB command window, providing real-time monitoring equivalent to AFCDTCom.
-
-**⑤ Validation checklist**
+**④ Validation checklist**
 
 | Item | How to verify on a domestic OS |
 | --- | --- |
@@ -205,8 +196,8 @@ Open them via: right-click **This PC → Properties → Advanced system settings
 
 ![alt text](images/system-env-variables-config-1-1.png)
 
-1. **AFC-5 hardware only** — `AFC5ProjectPath`: the full path to `<your root>\AFCAPP` for AFC-5.
-2. **AFC-6 and newer hardware** — `AFCProjectPath`: the full path to `<your root>\AFCAPP` for AFC-6 (no numeric suffix).
+1. **Flight-controller hardware variable** — `AFC5ProjectPath`: the full path to `<your root>\AFCAPP`.
+2. **Flight-controller hardware and newer-generation hardware variable** — `AFCProjectPath`: the full path to `<your root>\AFCAPP` (no numeric suffix).
 3. **Keil build path** — `KeilCC`, default `C:\Keil v5\UV4` (change it if you installed Keil elsewhere).
 4. **STLink tool path** — `STLinkProgramer`, default `C:\Program Files (x86)\STMicroelectronics\STM32 ST-LINK Utility\ST-LINK Utility`.
 5. **JLink tool path** — `JlinkProgramer`, default `C:\Program Files (x86)\SEGGER\JLink`.
@@ -266,7 +257,7 @@ Right-click in an empty area of the MATLAB current folder and choose **New → M
 
 ### 5.4 One-click build and deploy to the flight controller
 
-1. **Hardware connection:** connect the AFC-series flight-controller board to a USB port of the PC via STLink/JLink, and confirm the driver is recognised.
+1. **Hardware connection:** connect the flight-controller board to a USB port of the PC via STLink/JLink, and confirm the driver is recognised.
 
 2. Make sure the MATLAB current folder is the folder where the model is stored. No Chinese characters, spaces or special symbols anywhere in the path.
 

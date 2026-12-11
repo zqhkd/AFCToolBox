@@ -6,7 +6,7 @@
   <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Kylin%20%7C%20UOS-2ea44f?style=flat-square" alt="Platform">
 </div>
 
-**AFCToolBox 是一款面向无人机飞控快速开发的开源MATLAB/Simulink工具箱，配套 AFCDTCom 上位机监测软件，支持飞控算法建模、自动代码生成、工程编译、硬件一键烧录全流程开发。**
+**AFCToolBox 是一款面向无人机飞控快速开发的开源MATLAB/Simulink工具箱，支持飞控算法建模、自动代码生成、工程编译、硬件一键烧录全流程开发。**
 
 ---
 > 📚 文档导航：<br>
@@ -17,16 +17,11 @@
 ---
 ##  1. AFCToolBox概述
 
-ACG 团队采购了AFC系列飞控硬件，基于MATLAB/Simulink 搭建开发环境，自主研制 AFCToolBox 工具箱。现正式将工具箱源代码完整开源，欢迎大家使用、交流与二次开发。
-
-![alt text](images/afc5-flight-controller-board-1.jpg)
-
- <em>图1 AFC飞控实体图</em>
-
+中山大学 ACG 团队面向无人机飞控算法开发需求，基于 MATLAB/Simulink 自主研发了 AFCToolBox 工具箱。开发过程中，为验证 AFCToolBox 工具箱的工程实用性，团队以某型集成飞控硬件为实物验证平台，完成了工具箱与该硬件的接口适配、控制算法部署及半实物仿真与实飞验证，支持该飞控硬件接入工具箱开发环境，实现了算法从仿真建模、半实物仿真到实飞测试的闭环开发流程，验证了工具箱在实际飞控系统中的可用性与稳定性。现正式将工具箱源代码完整开源，欢迎大家使用、交流与二次开发。
 ##  2. 核心功能
 
-AFCToolBox 是一款面向无人机飞控快速开发的开源MATLAB/Simulink工具箱，配套 AFCDTCom 上位机监测软件，支持飞控算法建模、自动代码生成、工程编译、硬件一键烧录全流程开发。
-AFCToolBox完全公开开源，所有用户可免费下载、使用、修改、二次开发，支持学生学习、个人开发等全场景使用。本文档详细记录环境部署、软件安装、工具使用、故障排查全流程，适配 AFC全系飞控硬件设备。
+AFCToolBox 是一款面向无人机飞控快速开发的开源MATLAB/Simulink工具箱，支持飞控算法建模、自动代码生成、工程编译、硬件一键烧录全流程开发。
+AFCToolBox完全公开开源，所有用户可免费下载、使用、修改、二次开发，支持学生学习、个人开发等全场景使用。本文档详细记录环境部署、软件安装、工具使用、故障排查全流程，适配飞控硬件设备。
 核心功能：Simulink可视化建模、嵌入式C代码自动生成、Keil工程一键编译、Hex固件生成、STLink/JLink硬件自动烧录、飞控传感器数据实时监测。
 
 ##  3. 前置软件安装教程
@@ -106,27 +101,22 @@ sudo dpkg -i JLink_Linux_V788c_x86_64.deb
 
 安装后分别将 `STLinkProgramer` / `JlinkProgramer` 环境变量指向 `st-flash` / `JLinkExe` 可执行文件路径（通常为 `/usr/bin/st-flash`），工具箱一键烧录功能自动适配。
 
-**④ AFCDTCom 上位机监测软件**
-AFC5DTCom.exe 为 Windows 原生程序，国产 OS 下有两种使用方式：
-- **Wine 方案**：安装 `wine64` 后直接运行，串口通信功能正常；
-- **MATLAB 原生方案**：AFCToolBox 内置 `DTCom` 模块，可在 MATLAB 命令行直接读取飞控传感器串口数据，实现与 AFCDTCom 等效的实时监测功能。
+**④适配验证清单**
 
-**⑤ 适配验证清单**
-
-| 验证项 | 国产 OS 下的验证方式 |
-| --- | --- |
-| MATLAB/Simulink 启动 | `matlab` 命令行启动，确认可打开 Simulink |
-| AFCToolBox 路径加载 | `addpath(genpath('AFCAPP/AFCToolBox'))` 无报错 |
-| 代码生成 | 运行 Demo 模型，成功生成 C 代码 |
-| 编译烧录 | 执行 AutoDeploy，飞控板指示灯正常 |
-| 串口监测 | DTCom 模块 / Wine 版 AFCDTCom 正常显示数据 |
+| 验证项                | 国产 OS 下的验证方式                                |
+| ------------------ | ------------------------------------------- |
+| MATLAB/Simulink 启动 | `matlab` 命令行启动，确认可打开 Simulink               |
+| AFCToolBox 路径加载    | `addpath(genpath('AFCAPP/AFCToolBox'))` 无报错 |
+| 代码生成               | 运行 Demo 模型，成功生成 C 代码                        |
+| 编译烧录               | 执行 AutoDeploy，飞控板指示灯正常                      |
+| 串口监测               | DTCom 模块 / Wine 版 AFCDTCom 正常显示数据           |
 
 > 更多信创环境部署细节可参考总 README 中的"国产操作系统适配"章节，遇到问题欢迎在 GitHub Issue 中反馈。
 
 ---
  ##  4. AFCToolBox核心软件安装
 ### 4.1 AFCToolBox工具箱部署配置
-1、在电脑非中文路径下新建根文件夹，命名为 AFC-X（适配AFC系列硬件或新版硬件）；
+1、在电脑非中文路径下新建根文件夹，命名为 AFC-X；
 ![alt text](images/afctoolbox-deploy-config-1-1.png)
 2、在根文件夹内新建两个子文件夹：AFCAPP（存放工具箱核心程序）、AFCDTcom（存放监测软件）；
 
@@ -164,9 +154,9 @@ AFC5DTCom.exe 为 Windows 原生程序，国产 OS 下有两种使用方式：
 
 ![alt text](images/system-env-variables-config-1-1.png)
 
-1、AFC-5硬件专属变量：AFC5ProjectPath，变量值：自定义AFC-5\AFCAPP完整路径
+1、飞控硬件专属变量：AFC5ProjectPath，变量值：自定义AFC-5\AFCAPP完整路径
 
-2、AFC-6及新版硬件变量：AFCProjectPath，变量值：自定义AFC-6\AFCAPP完整路径（无数字后缀）
+2、飞控硬件及新版硬件变量：AFCProjectPath，变量值：自定义AFC-6\AFCAPP完整路径（无数字后缀）
 
 3、Keil编译路径变量：KeilCC，默认值：C:\Keil v5\UV4（自定义安装需修改为实际路径）
 
@@ -230,7 +220,7 @@ AFC5DTCom.exe 为 Windows 原生程序，国产 OS 下有两种使用方式：
 
 ### 5.4 一键编译部署至飞控硬件
 
-1、硬件连接：将AFC系列飞控板通过STLink/JLink连接电脑USB接口，确保驱动识别正常；
+1、硬件连接：将飞控板通过STLink/JLink连接电脑USB接口，确保驱动识别正常；
 
 2、确认MATLAB当前文件夹与模型存放路径一致，全程禁止中文、空格、特殊符号；
 
